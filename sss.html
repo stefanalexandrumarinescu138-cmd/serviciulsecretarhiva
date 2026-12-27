@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSS — Serviciul Secret Secera | Arhiva Oficială Comintern</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #06070a;
+      --bg-panel: #0d1017;
+      --bg-card: #11141d;
+      --crimson: #e11d48;
+      --crimson-glow: rgba(225, 29, 72, 0.35);
+      --gold: #eab308;
+      --gold-soft: #fde047;
+      --gold-glow: rgba(234, 179, 8, 0.25);
+      --steel: #94a3b8;
+      --text-main: #f1f5f9;
+      --border-dim: rgba(225, 29, 72, 0.28);
+      --border-gold: rgba(234, 179, 8, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        linear-gradient(rgba(225, 29, 72, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(225, 29, 72, 0.04) 1px, transparent 1px);
+      background-size: 42px 42px;
+      color: var(--text-main);
+      font-family: 'Rajdhani', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR (STIL ARX-9 ADAPTAT SSS) ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(6, 7, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dim);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--crimson), #7f1d1d);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--gold-soft);
+      box-shadow: 0 0 18px var(--crimson-glow);
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    .nav-cta {
+      padding: 9px 20px;
+      background: linear-gradient(135deg, var(--crimson), #991b1b);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 14px var(--crimson-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.55);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 60px;
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, rgba(225, 29, 72, 0.14) 0%, transparent 60%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(234, 179, 8, 0.08);
+      color: var(--gold-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      max-width: 980px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title .accent-gradient {
+      background: linear-gradient(90deg, var(--crimson), var(--gold-soft));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      max-width: 720px;
+      font-size: 1.22rem;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+    }
+
+    .motto-box {
+      padding: 18px 36px;
+      background: rgba(13, 16, 23, 0.88);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      margin-bottom: 34px;
+      box-shadow: 0 0 30px rgba(225, 29, 72, 0.12);
+    }
+
+    .motto-label {
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .motto-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), #991b1b);
+      color: #fff;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 20px var(--crimson-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(225, 29, 72, 0.55);
+    }
+
+    .btn-secondary {
+      background: rgba(17, 20, 29, 0.9);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(234, 179, 8, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* ===== SECTIUNI GENERALE ===== */
+    .section {
+      padding: 85px 5%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--crimson);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .section-subtitle {
+      color: var(--steel);
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 10px auto 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 14px;
+      padding: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 30px rgba(225, 29, 72, 0.16);
+    }
+
+    .info-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .info-card p {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+    }
+
+    /* ===== ARHIVA FILTRE & DOSARE ===== */
+    .archive-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 28px;
+      align-items: center;
+    }
+
+    .archive-controls input,
+    .archive-controls select {
+      background: #06070a;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .archive-controls input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .archive-count {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      color: var(--gold-soft);
+      margin-left: auto;
+    }
+
+    .dossier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-left: 4px solid var(--crimson);
+      border-radius: 12px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dossier-card:hover {
+      border-color: var(--gold);
+      border-left-color: var(--gold-soft);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 26px rgba(225, 29, 72, 0.18);
+    }
+
+    .dossier-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .badge-code {
+      background: rgba(225, 29, 72, 0.2);
+      color: #fda4af;
+      border: 1px solid var(--crimson);
+    }
+
+    .badge-cat {
+      background: rgba(234, 179, 8, 0.15);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+    }
+
+    .badge-level {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .dossier-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.08rem;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .dossier-summary {
+      color: #94a3b8;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .dossier-cta {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.76rem;
+      color: var(--gold-soft);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .dossier-full-content {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARA DE NAVIGARE -->
+  <nav class="navbar">
+    <a href="#acasa" class="nav-brand">
+      <div class="nav-logo">SSS</div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">SSS</span>
+        <span class="nav-brand-sub">Serviciul Secret Secera</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#acasa">Acasă</a></li>
+      <li><a href="#despre">Despre</a></li>
+      <li><a href="#structura">Structură</a></li>
+      <li><a href="#arhiva">Arhivă Dosare</a></li>
+    </ul>
+
+    <a href="#arhiva" class="nav-cta">Acces Arhivă</a>
+  </nav>
+
+  <!-- SECTIUNEA HERO -->
+  <header id="acasa" class="hero">
+    <div class="hero-badge">⚙ SERVICIUL SECRET AL COMINTERN</div>
+    <h1 class="hero-title">
+      SSS – <span class="accent-gradient">SECERA DIN UMBRA</span><br />
+      COMINTERNULUI
+    </h1>
+    <p class="hero-desc">
+      Structura supremă de informații, contraspionaj tehnologic și operațiuni speciale a Cominternului.
+      De la războiul de zece ani cu insurgenții până la neutralizarea rețelelor ostile din umbra digitală,
+      SSS veghează neîncetat asupra ordinii strategice.
+    </p>
+
+    <div class="motto-box">
+      <div class="motto-label">Motto Oficial</div>
+      <div class="motto-text">„Vigilență din Umbră, Ordine prin Forță”</div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#arhiva" class="btn-primary">Deschide Arhiva Clasificată →</a>
+      <a href="#structura" class="btn-secondary">Vezi Structura SSS ⚡</a>
+    </div>
+  </header>
+  <!-- SECTIUNEA DESPRE -->
+  <section id="despre" class="section">
+    <div class="section-header">
+      <div class="section-tag">Documente Publice // Direcția Centrală</div>
+      <h2 class="section-title">Despre Serviciul Secret Secera</h2>
+      <p class="section-subtitle">
+        Fondat în umbra marilor restructurări ale Cominternului, SSS a funcționat ca principalul scut
+        informațional și tehnologic împotriva sabotajelor interne, a insurgenței și a rețelelor ostile.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="info-card">
+        <h3>Misiune &amp; Mandat</h3>
+        <p>
+          Colectarea de informații strategice, protejarea infrastructurii energetice și de comunicații
+          a Cominternului și prevenirea infiltrațiilor în structurile administrative și militare.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>Războiul de Zece Ani</h3>
+        <p>
+          Pe durata conflictului prelungit cu celulele insurgente, SSS a mutat confruntarea decisivă
+          din teren în rețelele de date, neutralizând rețelele de aprovizionare și propagandă ale inamicului.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>Politica de Declasificare</h3>
+        <p>
+          Această arhivă digitală conține exclusiv <strong>dosare declasificate</strong> aprobate de
+          Consiliul de Arhivare al Cominternului pentru cercetare istorică și transparență publică.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIUNEA STRUCTURA -->
+  <section id="structura" class="section">
+    <div class="section-header">
+      <div class="section-tag">Organigramă Declasificată</div>
+      <h2 class="section-title">Structura Operativă SSS</h2>
+      <p class="section-subtitle">
+        Trei direcții majore coordonate centralizat, concepute pentru viteză, discreție și superioritate tehnologică.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="info-card">
+        <h3>Direcția I — Umbra</h3>
+        <p>
+          Spionaj extern, infiltrație strategică și analiză geopolitică. Răspunde de identificarea timpurie
+          a alianțelor ostile și a rutelor clandestine de finanțare.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>Direcția II — Scutul Roșu</h3>
+        <p>
+          Contraspionaj intern, protecția cadrelor tehnocrate și neutralizarea celulelor insurgente
+          din centrele urbane și coridoarele industriale.
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>Direcția III — Cyber-Secera</h3>
+        <p>
+          Război informațional, criptografie avansată și securitatea serverelor interne ale Cominternului
+          împotriva atacurilor cibernetice coordonate.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIUNEA ARHIVA DECLASIFICATA -->
+  <section id="arhiva" class="section">
+    <div class="section-header">
+      <div class="section-tag">Bază de Date Publică</div>
+      <h2 class="section-title">Arhiva Dosarelor Declasificate</h2>
+      <p class="section-subtitle">
+        Selectează un dosar pentru a citi raportul complet declasificat. Folosește filtrul sau căutarea live.
+      </p>
+    </div>
+
+    <div class="archive-controls">
+      <input type="text" id="sssSearch" placeholder="Caută după cod, titlu, cuvânt cheie..." />
+      <select id="sssCategory">
+        <option value="all">Toate categoriile</option>
+        <option value="Istoric">Istoric</option>
+        <option value="Contraspionaj">Contraspionaj</option>
+        <option value="Cyber">Cyber &amp; Tehnologie</option>
+        <option value="Operatiuni">Operațiuni</option>
+      </select>
+      <span id="sssCount" class="archive-count">6 / 6 dosare</span>
+    </div>
+
+    <div class="grid-3" id="dossierGrid">
+      <!-- DOSAR 01 -->
+      <article class="dossier-card" data-category="Istoric">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-001</span>
+          <span class="badge badge-cat">Istoric</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Înființarea Serviciului Secret Secera</h3>
+        <p class="dossier-summary">
+          Actul fondator al SSS și reorganizarea structurilor de informații ale Cominternului pentru era cyber-imperială.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Data declasificării:</strong> Publicat conform Directivei de Arhivare nr. 14.</p>
+          <p>
+            În contextul fragmentării geopolitice și al apariției rețelelor insurgente transfrontaliere,
+            Cominternul a decis unificarea tuturor structurilor informative într-un singur organism autonom:
+            <strong>Serviciul Secret Secera (SSS)</strong>.
+          </p>
+          <ul>
+            <li><strong>Obiectiv inițial:</strong> Stabilizarea comunicațiilor interne și eliminarea vulnerabilităților din centrele industriale.</li>
+            <li><strong>Principiu de organizare:</strong> Compartimentare strictă pe trei direcții independente, cu raportare directă către Comandament.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- DOSAR 02 -->
+      <article class="dossier-card" data-category="Contraspionaj">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-014</span>
+          <span class="badge badge-cat">Contraspionaj</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Raportul privind celulele insurgente urbane</h3>
+        <p class="dossier-summary">
+          Sinteză publică asupra modului în care Direcția II a identificat și dezactivat rețelele clandestine în primii ani ai conflictului.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Status:</strong> Dosar închis și declasificat integral.</p>
+          <p>
+            În primii ani ai războiului de zece ani, insurgenții au folosit curieri analogici și stații radio improvizate
+            pentru a evita interceptarea. SSS a combinat analiza de teren cu monitorizarea tiparelor energetice
+            pentru a cartografia întreaga rețea de sprijin.
+          </p>
+          <ul>
+            <li><strong>Rezultat:</strong> Dezmembrarea rețelei de aprovizionare clandestină fără afectarea infrastructurii civile critice.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- DOSAR 03 -->
+      <article class="dossier-card" data-category="Cyber">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-029</span>
+          <span class="badge badge-cat">Cyber</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Operațiunea „Fier Roșu” — Apărarea Serverelor</h3>
+        <p class="dossier-summary">
+          Cum a respins Direcția III (Cyber-Secera) valul de atacuri informatice îndreptate împotriva arhivelor centrale ale Cominternului.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Status:</strong> Tehnici generale făcute publice; cheile criptografice rămân istoric inactive.</p>
+          <p>
+            În momentul apogeului conflictului digital, infrastructura centrală a fost ținta unor tentative
+            simultane de intruziune și sabotaj de date. Echipele <strong>Cyber-Secera</strong> au implementat
+            izolare automată a nodurilor afectate și rerutare în mai puțin de 3 secunde.
+          </p>
+          <ul>
+            <li><strong>Impact:</strong> Integritatea bazelor de date ale Cominternului a rămas 100% neatinsă.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- DOSAR 04 -->
+      <article class="dossier-card" data-category="Operatiuni">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-042</span>
+          <span class="badge badge-cat">Operatiuni</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Coridorul de Est — Securizarea Transportului</h3>
+        <p class="dossier-summary">
+          Detalii declasificate despre protejarea convoaielor tehnice și energetice în timpul anilor dificili de conflict.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Status:</strong> Declasificat după stabilizarea rutelor feroviare și rutiere.</p>
+          <p>
+            Sub acoperirea nopții și prin folosirea de rute alternative validate prin recunoaștere aeriană,
+            echipele operative ale SSS au asigurat tranzitul echipamentelor esențiale către centrele strategice.
+          </p>
+          <ul>
+            <li><strong>Concluzie tactică:</strong> Disciplina informațională a redus la minim pierderile logistice pe întreaga durată a operațiunii.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- DOSAR 05 -->
+      <article class="dossier-card" data-category="Cyber">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-057</span>
+          <span class="badge badge-cat">Cyber</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Sistemele de Criptografie de Generația II</h3>
+        <p class="dossier-summary">
+          Prezentare generală a arhitecturii de criptare internă folosite de SSS pentru mesageria operativă între sectoare.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Status:</strong> Documentație istorică (înlocuită ulterior de generațiile mai noi).</p>
+          <p>
+            Arhitectura de Generația II a eliminat complet dependența de serverele comerciale externe,
+            introducând noduri locale independente cu verificare dublă a autenticității.
+          </p>
+        </div>
+      </article>
+
+      <!-- DOSAR 06 -->
+      <article class="dossier-card" data-category="Istoric">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-088</span>
+          <span class="badge badge-cat">Istoric</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Bilanțul Războiului de Zece Ani</h3>
+        <p class="dossier-summary">
+          Evaluarea finală declasificată privind rolul informațiilor, al contraspionajului și al războiului digital în încheierea conflictului.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Status:</strong> Document public oficial al Arhivei SSS.</p>
+          <p>
+            După un deceniu de confruntări cu insurgenții, concluzia unanimă a raportului final confirmă că
+            superioritatea informațională, răbdarea strategică și reziliența digitală au fost factorii decisivi
+            care au permis consolidarea ordinii Cominternului.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top: 1px solid rgba(225,29,72,0.25); text-align: center; padding: 32px 5%; color: #64748b; font-size: 0.92rem;">
+    <p style="font-family: 'Orbitron', sans-serif; color: #eab308; letter-spacing: 2px; margin-bottom: 6px;">
+      SSS — SERVICIUL SECRET SECERA
+    </p>
+    <p>Arhivă publică conținând exclusiv informații declasificate • Comintern</p>
+  </footer>
+
+  <!-- MODAL READER PENTRU DOSARE -->
+  <style>
+    #sssModalOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 10, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 999999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #sssModalBox {
+      background: #0d1017;
+      border: 1px solid #eab308;
+      border-top: 4px solid #e11d48;
+      border-radius: 14px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+      box-shadow: 0 0 40px rgba(225, 29, 72, 0.28);
+    }
+    #sssModalClose {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: #eab308;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    #sssModalTitle {
+      font-family: 'Orbitron', sans-serif;
+      color: #fde047;
+      font-size: 1.4rem;
+      margin: 14px 0 16px;
+    }
+    #sssModalBody p, #sssModalBody li {
+      color: #e2e8f0;
+      font-size: 1.06rem;
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+    #sssModalBody ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+  </style>
+
+  <div id="sssModalOverlay">
+    <div id="sssModalBox">
+      <button id="sssModalClose" aria-label="Închide">&times;</button>
+      <div id="sssModalMeta" class="dossier-meta"></div>
+      <h2 id="sssModalTitle"></h2>
+      <div id="sssModalBody"></div>
+    </div>
+  </div>
+
+  <!-- SCRIPT FINAL: FILTRE, CAUTARE LIVE & MODAL -->
+  <script>
+    (function () {
+      const searchInput = document.getElementById('sssSearch');
+      const categorySelect = document.getElementById('sssCategory');
+      const countLabel = document.getElementById('sssCount');
+      const cards = document.querySelectorAll('.dossier-card');
+
+      const overlay = document.getElementById('sssModalOverlay');
+      const closeBtn = document.getElementById('sssModalClose');
+      const mMeta = document.getElementById('sssModalMeta');
+      const mTitle = document.getElementById('sssModalTitle');
+      const mBody = document.getElementById('sssModalBody');
+
+      function filterDossiers() {
+        const q = searchInput.value.toLowerCase().trim();
+        const cat = categorySelect.value;
+        let visible = 0;
+
+        cards.forEach(card => {
+          const cardCat = card.getAttribute('data-category');
+          const text = card.innerText.toLowerCase();
+          const matchCat = (cat === 'all' || cardCat === cat);
+          const matchQ = (!q || text.includes(q));
+
+          if (matchCat && matchQ) {
+            card.style.display = '';
+            visible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        countLabel.textContent = visible + ' / ' + cards.length + ' dosare';
+      }
+
+      searchInput.addEventListener('input', filterDossiers);
+      categorySelect.addEventListener('change', filterDossiers);
+
+      function openDossier(card) {
+        const meta = card.querySelector('.dossier-meta');
+        const title = card.querySelector('.dossier-title');
+        const body = card.querySelector('.dossier-full-content');
+
+        mMeta.innerHTML = meta ? meta.innerHTML : '';
+        mTitle.textContent = title ? title.textContent : '';
+        mBody.innerHTML = body ? body.innerHTML : '<p>Conținut indisponibil.</p>';
+
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDossier() {
+        overlay.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach(card => {
+        card.addEventListener('click', () => openDossier(card));
+      });
+
+      closeBtn.addEventListener('click', closeDossier);
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeDossier();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDossier();
+      });
+
+      filterDossiers();
+    })();
+  </script>
+</body>
+</html>
+<!-- DOSAR 07 -->
+      <article class="dossier-card" data-category="Operatiuni">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-094</span>
+          <span class="badge badge-cat">Operatiuni</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Operațiunea „Secera de Fier” — Neutralizarea Rețelei de Nord</h3>
+        <p class="dossier-summary">
+          Cronologia declasificată a acțiunii coordonate prin care Direcția I și Direcția II au tăiat rutele de aprovizionare ale celulelor insurgente din sectorul nordic.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Data declasificării:</strong> Publicat conform Directivei de Arhivare nr. 21.</p>
+          <p>
+            După mai multe luni de interceptări radio și analiză a traficului pe drumurile secundare,
+            echipele operative ale SSS au identificat trei depozite clandestine utilizate pentru tranzit de
+            echipamente și comunicații analogice.
+          </p>
+          <ul>
+            <li><strong>Execuție sincronizată:</strong> Toate cele trei puncte au fost securizate simultan, împiedicând transmiterea semnalelor de avertizare.</li>
+            <li><strong>Impact strategic:</strong> Capacitatea logistică a insurgenței pe flancul nordic a fost redusă cu peste 60% în mai puțin de 48 de ore.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- DOSAR 08 -->
+      <article class="dossier-card" data-category="Contraspionaj">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-102</span>
+          <span class="badge badge-cat">Contraspionaj</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Demascarea rețelei de infiltrați „Cârtița de Oțel”</h3>
+        <p class="dossier-summary">
+          Raport public despre modul în care auditul digital și verificările de acces au scos la iveală o tentativă de penetrare a nodurilor administrative ale Cominternului.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Status:</strong> Dosar închis și declasificat parțial (numele operative rămân protejate).</p>
+          <p>
+            În anul al șaselea al conflictului, anomalii minore în orele de accesare a arhivelor interne au atras atenția
+            analiștilor Direcției II. Monitorizarea pasivă timp de 40 de zile a permis identificarea completă a lanțului
+            de transmitere a informațiilor către exterior.
+          </p>
+          <ul>
+            <li><strong>Măsuri corective:</strong> Introducerea autentificării fizice duble și segmentarea strictă a accesului pe bază de necesitate.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- DOSAR 09 -->
+      <article class="dossier-card" data-category="Cyber">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-115</span>
+          <span class="badge badge-cat">Cyber</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Protocolul „Zidul Roșu” — Izolarea Traficului Extern</h3>
+        <p class="dossier-summary">
+          Prezentare tehnică declasificată a mecanismelor prin care serverele centrale ale SSS au rămas funcționale în timpul blocajelor de comunicații externe.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Status:</strong> Arhitectură istorică aprobată pentru publicare educațională.</p>
+          <p>
+            Protocolul <strong>„Zidul Roșu”</strong> a permis comutarea automată a întregului ecosistem informațional
+            al Cominternului într-o rețea internă izolată, protejând bazele de date de atacurile distribuite și de
+            bruiajul electronic coordonat.
+          </p>
+          <ul>
+            <li><strong>Timp de comutare:</strong> Sub 5 secunde de la detectarea anomaliei majore pe magistralele externe.</li>
+            <li><strong>Rezultat:</strong> Continuitate totală a comunicațiilor între sectoarele operative și comanda centrală.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- DOSAR 10 -->
+      <article class="dossier-card" data-category="Istoric">
+        <div class="dossier-meta">
+          <span class="badge badge-code">SSS-D-127</span>
+          <span class="badge badge-cat">Istoric</span>
+          <span class="badge badge-level">DECLASIFICAT</span>
+        </div>
+        <h3 class="dossier-title">Arhivele de Propagandă și Războiul Psihologic</h3>
+        <p class="dossier-summary">
+          Sinteză asupra tehnicilor de contrainformare folosite pentru a combate dezinformarea insurgenților și a menține stabilitatea morală în orașele industriale.
+        </p>
+        <span class="dossier-cta">Deschide dosarul →</span>
+        <div class="dossier-full-content">
+          <p><strong>Status:</strong> Document public oficial al Arhivei SSS.</p>
+          <p>
+            Pe lângă confruntarea fizică și cibernetică, războiul de zece ani s-a purtat și în plan informațional.
+            Analizele declasificate arată că răspunsul rapid bazat pe fapte verificabile a redus eficiența zvonurilor
+            lansate de celulele insurgente pentru a crea panică în rândul populației.
+          </p>
+        </div>
+      </article>
+	  <script>
+  (function () {
+    // Dacă modala nu există deja, o creăm automat
+    let overlay = document.getElementById('sssModalOverlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'sssModalOverlay';
+      overlay.innerHTML = `
+        <div id="sssModalBox">
+          <button id="sssModalClose" aria-label="Închide">&times;</button>
+          <div id="sssModalMeta" class="dossier-meta"></div>
+          <h2 id="sssModalTitle"></h2>
+          <div id="sssModalBody"></div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+    }
+
+    const closeBtn = document.getElementById('sssModalClose');
+    const mMeta = document.getElementById('sssModalMeta');
+    const mTitle = document.getElementById('sssModalTitle');
+    const mBody = document.getElementById('sssModalBody');
+
+    function openDossier(card) {
+      const meta = card.querySelector('.dossier-meta');
+      const title = card.querySelector('.dossier-title');
+      const body = card.querySelector('.dossier-full-content');
+
+      mMeta.innerHTML = meta ? meta.innerHTML : '';
+      mTitle.textContent = title ? title.textContent : '';
+      mBody.innerHTML = body ? body.innerHTML : '<p>Conținut indisponibil.</p>';
+
+      overlay.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDossier() {
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    // Event delegation: prinde click-ul pe ORICE dosar, indiferent unde e lipit
+    document.addEventListener('click', function (e) {
+      const card = e.target.closest('.dossier-card');
+      if (card) {
+        openDossier(card);
+      }
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDossier);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeDossier();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDossier();
+    });
+
+    // Actualizează și contorul de dosare
+    const allCards = document.querySelectorAll('.dossier-card');
+    const countLabel = document.getElementById('sssCount');
+    if (countLabel) {
+      countLabel.textContent = allCards.length + ' / ' + allCards.length + ' dosare';
+    }
+  })();
+</script>
